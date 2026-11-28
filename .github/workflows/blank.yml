@@ -1,0 +1,221 @@
+[11/28/2026 2:41 PM] Sonu: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAM KPL — Auction Studio</title>
+<style>
+:root{--gold:#fbbf24;--cyan:#38bdf8;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--text:#f8fafc;--muted:#a8b3c7;--glass:rgba(10,16,32,.72);--line:rgba(251,191,36,.25)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',system-ui,sans-serif}
+body{min-height:100vh;color:var(--text);background:#05080f;padding:22px 18px 60px;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-3;background:#05080f url("1000213274.png") center/cover no-repeat;transform:scale(1.04)}
+#veil{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%,rgba(56,189,248,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(251,191,36,.18),transparent 45%),rgba(5,8,15,.66);backdrop-filter:blur(3px)}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:#f59e0b;top:-120px;left:-100px}
+.o2{width:420px;height:420px;background:#0ea5e9;bottom:-140px;right:-120px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.2)}}
+.app{max-width:1400px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px;margin-bottom:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(0,0,0,.5);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:sweep 5s infinite}
+@keyframes sweep{to{left:130%}}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,#fff 10%,#fde68a 55%,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{font-size:12px;color:var(--muted);margin-top:3px}
+.add{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number]{padding:11px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.85);color:var(--text);font-size:14px;outline:none;transition:.2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+.add input[type=text]{width:220px}.add input[type=number]{width:130px}
+button{cursor:pointer;border:none;border-radius:12px;font-weight:700;transition:transform .12s,box-shadow .2s,filter .2s;user-select:none}
+button:active{transform:scale(.94)}
+.btn-add{padding:11px 22px;font-size:14px;color:#052e16;background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 8px 22px rgba(34,197,94,.35)}
+.btn-add:hover{filter:brightness(1.1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+.card{position:relative;padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(18,28,52,.88),rgba(8,13,28,.88));border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);display:flex;flex-direction:column;gap:12px;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(251,191,36,.6);box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 28px rgba(251,191,36,.12)}
+.card.hit{animation:hit .55s}
+@keyframes hit{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}100%{box-shadow:0 0 0 22px rgba(239,68,68,0)}}
+.top{display:flex;align-items:center;gap:8px}
+.rank{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;color:#7dd3fc;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4)}
+.rank.r1{color:#fde68a;background:rgba(251,191,36,.2);border-color:rgba(251,191,36,.6)}
+[11/28/2026 2:41 PM] Sonu: .tname{font-size:18px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{padding:6px 9px;font-size:12px;color:var(--muted);background:rgba(51,65,85,.55)}
+.mini:hover{color:#fff;background:rgba(51,65,85,.95)}
+.mini.del:hover{color:#f87171}
+/* Left-to-right: photo → points → percentage */
+.row{display:grid;grid-template-columns:96px 1fr 1fr;gap:10px;align-items:stretch}
+.avatar{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;min-height:112px;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid rgba(251,191,36,.6);box-shadow:0 0 18px rgba(251,191,36,.2)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar span{position:absolute;bottom:0;left:0;right:0;font-size:10px;text-align:center;padding:3px;background:rgba(0,0,0,.6);color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box{border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;background:rgba(15,23,42,.78);border:1px solid rgba(251,191,36,.22)}
+.lbl{font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.big{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.pts .big{color:var(--gold);text-shadow:0 0 16px rgba(251,191,36,.35)}
+.pts .big.flash{animation:flash .5s}
+@keyframes flash{30%{color:#fca5a5;transform:scale(1.08)}}
+.sub{font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.pct.green .big{color:#4ade80}.pct.yellow .big{color:#facc15}.pct.red .big{color:#f87171}
+.track{height:11px;border-radius:99px;background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.18);overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1);position:relative}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sweep2 2.2s infinite}
+@keyframes sweep2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.fill.green{background:linear-gradient(90deg,#16a34a,#4ade80)}.fill.yellow{background:linear-gradient(90deg,#ca8a04,#facc15)}.fill.red{background:linear-gradient(90deg,#dc2626,#f87171)}
+.ghead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:5px}
+.pill{font-size:10px;font-weight:800;padding:2px 9px;border-radius:99px}
+.pill.green{color:#86efac;background:rgba(34,197,94,.18)}.pill.yellow{color:#fde047;background:rgba(234,179,8,.2)}.pill.red{color:#fca5a5;background:rgba(239,68,68,.22)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,.14)}
+.minus{flex:1;min-width:64px;padding:11px 8px;font-size:15px;color:#fff;background:linear-gradient(145deg,#ef4444,#b91c1c);border:1px solid rgba(252,165,165,.45);box-shadow:0 6px 16px rgba(239,68,68,.28),inset 0 1px 0 rgba(255,255,255,.3);position:relative;overflow:hidden}
+.minus:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:0 10px 22px rgba(239,68,68,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.minus::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .5s}
+.minus:hover::after{left:130%}
+.custom{display:flex;gap:8px;width:100%}
+.custom input{flex:1;min-width:0;padding:9px 12px}
+.buy{padding:9px 18px;font-size:13px;color:#090d16;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 6px 16px rgba(245,158,11,.35)}
+.undo{padding:9px 14px;font-size:13px;color:var(--cyan);background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4)}
+[11/28/2026 2:41 PM] Sonu: .foot{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cz{padding:11px 20px;font-size:13px;color:#7dd3fc;background:rgba(56,189,248,.14);border:1px dashed rgba(56,189,248,.55)}
+.btn-reset{padding:11px 22px;font-size:14px;color:#fff;background:linear-gradient(135deg,#dc2626,#991b1b);box-shadow:0 8px 20px rgba(220,38,38,.3)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border-radius:20px;border:1px dashed var(--line);background:var(--glass)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.8);backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.mc{width:100%;max-width:440px;padding:22px;border-radius:20px;background:#0f172a;border:1px solid var(--line);box-shadow:0 25px 60px rgba(0,0,0,.7);animation:pop .25s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.mc h2{font-size:19px;margin-bottom:6px}.mc>p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.fld label{font-size:12px;font-weight:600;color:#cbd5e1}
+.plist{display:flex;flex-direction:column;gap:9px;max-height:240px;overflow-y:auto;margin-bottom:12px}
+.pi{display:flex;gap:8px}.pi input{flex:1}
+.rm{padding:9px 12px;color:#fca5a5;background:rgba(239,68,68,.16)}
+.tool,.acts{display:flex;gap:10px;margin-bottom:16px;justify-content:space-between}.acts{justify-content:flex-end;margin:0}
+.sec{padding:9px 14px;font-size:13px;color:var(--text);background:rgba(51,65,85,.85)}
+.save{padding:10px 18px;font-size:14px;color:#090d16;background:linear-gradient(135deg,#fde68a,#f59e0b)}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.row{grid-template-columns:80px 1fr 1fr}.big{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="veil"></div><div class="orb o1"></div><div class="orb o2"></div>
+<input type="file" id="photoIn" accept="image/*" style="display:none" onchange="onPhoto(event)">
+<div class="app">
+  <header>
+    <div><h1>🏆 KPL Points &amp; Auction Studio</h1><p>Player खरीदा → उतने points team में से minus</p></div>
+    <div class="add">
+      <input type="text" id="nameIn" placeholder="Team ya captain ka naam..." onkeypress="if(event.key==='Enter')addTeam()">
+      <input type="number" id="budIn" value="20000" min="1" placeholder="Points">
+      <button class="btn-add" onclick="addTeam()">+ Add Team</button>
+    </div>
+  </header>
+  <div class="grid" id="list"></div>
+  <div class="foot">
+    <button class="btn-cz" onclick="openPresets()">⚙ Customize Buttons</button>
+    <button class="btn-reset" onclick="resetAll()">🗑 Reset All</button>
+  </div>
+</div>
+<div class="modal" id="pm"><div class="mc">
+  <h2>Customize Point Buttons</h2>
+  <p>Button ke numbers badlo (50, 100, 200, 500 ya koi bhi) ya naye jodo. Har button minus karta hai.</p>
+  <div class="plist" id="plist"></div>
+  <div class="tool"><button class="sec" onclick="addPresetRow()">+ Add Button</button><button class="sec" onclick="defaultPresets()">Default (50, 100, 200, 500)</button></div>
+  <div class="acts"><button class="sec" onclick="closeM('pm')">Cancel</button><button class="save" onclick="savePresets()">Save Buttons</button></div>
+</div></div>
+<div class="modal" id="cm"><div class="mc">
+  <h2>Captain &amp; Points Details</h2>
+  <p>Captain ka naam, total points aur bacha hua balance set karo.</p>
+  <div class="fld"><label>Captain Name</label><input type="text" id="eCap" placeholder="e.g. Rahul Sharma"></div>
+  <div class="fld"><label>Total Points / Purse</label><input type="number" id="eTot" min="1"></div>
+  <div class="fld"><label>Remaining Points</label><input type="number" id="eRem" min="0"></div>
+  <div class="acts"><button class="sec" onclick="closeM('cm')">Cancel</button><button class="save" onclick="saveCap()">Save Details</button></div>
+[11/28/2026 2:41 PM] Sonu: </div></div>
+<script>
+let teams=[],presets=[50,100,200,500],uid=1,photoFor=null,editId=null,lastHit=null;
+const shown={};
+try{const s=JSON.parse(localStorage.getItem('kplAuction')'null');if(s){teams=s.teams[];presets=s.presetspresets;uid=s.uid1}}catch(e){}
+function save(){try{localStorage.setItem('kplAuction',JSON.stringify({teams,presets,uid}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-IN');
+const find=id=>teams.find(t=>t.id===id);
+const tone=p=>p>50?'green':p>20?'yellow':'red';
+const label={green:'SAFE',yellow:'CAREFUL',red:'LOW'};
+function addTeam(){
+  const name=$('nameIn').value.trim(),b=parseInt($('budIn').value);
+  if(!name!bb<1)return;
+  teams.push({id:uid++,name,cap:'',photo:'',total:b,rem:b,hist:[]});
+  $('nameIn').value='';save();render();
+}
+function spend(id,amt){
+  const t=find(id);amt=Math.floor(Number(amt));
+  if(!t!amtamt<=0)return;
+  amt=Math.min(amt,t.rem);if(amt<=0)return;
+  t.rem-=amt;t.hist.push(amt);lastHit=id;save();render();
+}
+function buyCustom(id){
+  const i=$('c'+id);spend(id,i.value);
+}
+function undo(id){
+  const t=find(id);if(!t||!t.hist.length)return;
+  t.rem=Math.min(t.total,t.rem+t.hist.pop());save();render();
+}
+function del(id){if(confirm('Is team ko delete karein?')){teams=teams.filter(t=>t.id!==id);delete shown[id];save();render()}}
+function resetAll(){if(confirm('Sab teams hata dein?')){teams=[];save();render()}}
+function render(){
+  const order=[...teams].sort((a,b)=>b.rem-a.rem).map(t=>t.id);
+  $('list').innerHTML=teams.length?teams.map(t=>{
+    const p=Math.round(t.rem/t.total*100),c=tone(p),r=order.indexOf(t.id)+1;
+    return <div class="card${lastHit===t.id?' hit':''}">
+      <div class="top"><span class="rank${r===1?' r1':''}">#${r}</span><div class="tname">${esc(t.name)}</div>
+        <button class="mini" onclick="openCap(${t.id})">✎ Edit</button><button class="mini del" onclick="del(${t.id})">✕</button></div>
+      <div class="row">
+        <div class="avatar" onclick="pickPhoto(${t.id})" title="Captain photo">${t.photo?<img src="${t.photo}" alt="">:'👤'}<span>${esc(t.cap||'Captain photo')}</span></div>
+        <div class="box pts"><div class="lbl">POINTS LEFT</div><div class="big num${lastHit===t.id?' flash':''}" data-id="${t.id}" data-v="${t.rem}">${fmt(shown[t.id]??t.rem)}</div><div class="sub">of ${fmt(t.total)}</div></div>
+        <div class="box pct ${c}"><div class="lbl">REMAINING</div><div class="big">${p}%</div><div class="sub">${fmt(t.rem)} / ${fmt(t.total)} bacha</div></div>
+      </div>
+      <div><div class="ghead"><span>Budget status</span><span class="pill ${c}">${label[c]}</span></div><div class="track"><div class="fill ${c}" style="width:${p}%"></div></div></div>
+      <div class="btns">
+        ${presets.map(v=><button class="minus" onclick="spend(${t.id},${v})">− ${fmt(v)}</button>).join('')}
+        <div class="custom"><input type="number" id="c${t.id}" min="1" placeholder="Custom amount (e.g. 150)" onkeypress="if(event.key==='Enter')buyCustom(${t.id})"><button class="buy" onclick="buyCustom(${t.id})">− Buy</button><button class="undo" onclick="undo(${t.id})">↶ Undo</button></div>
+      </div></div>;
+  }).join(''):'<div class="empty">Upar se team add karo — ek saath 6 teams chala sakte ho.</div>';
+  document.querySelectorAll('.num').forEach(el=>tween(el));
+  lastHit=null;
+}
+function tween(el){
+  const id=el.dataset.id,to=+el.dataset.v,from=shown[id]??to;
+  if(from===to){shown[id]=to;return}
+  const t0=performance.now(),d=450;
+  (function step(now){
+    const k=Math.min(1,(now-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    el.textContent=fmt(v);shown[id]=v;
+    if(k<1)requestAnimationFrame(step);
+[11/28/2026 2:41 PM] Sonu:   })(t0);
+}
+function pickPhoto(id){photoFor=id;$('photoIn').value='';$('photoIn').click()}
+function onPhoto(e){
+  const f=e.target.files[0],t=find(photoFor);if(!f||!t)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{
+    const s=300,cv=document.createElement('canvas'),k=Math.min(1,s/Math.max(im.width,im.height));
+    cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    t.photo=cv.toDataURL('image/jpeg',.85);save();render();
+  };im.src=r.result};
+  r.readAsDataURL(f);
+}
+function openCap(id){editId=id;const t=find(id);$('eCap').value=t.cap;$('eTot').value=t.total;$('eRem').value=t.rem;$('cm').classList.add('on')}
+function saveCap(){
+  const t=find(editId),tot=parseInt($('eTot').value),rem=parseInt($('eRem').value);
+  if(!t!tottot<1isNaN(rem)rem<0)return;
+  t.cap=$('eCap').value.trim();t.total=tot;t.rem=Math.min(rem,tot);save();closeM('cm');render();
+}
+function closeM(id){$(id).classList.remove('on')}
+function openPresets(){$('plist').innerHTML='';presets.forEach(addPresetRow);$('pm').classList.add('on')}
+function addPresetRow(v){
+  const d=document.createElement('div');d.className='pi';
+  d.innerHTML=<input type="number" min="1" value="${typeof v==='number'?v:''}" placeholder="Number"><button class="rm" onclick="this.parentNode.remove()">✕</button>;
+  $('plist').appendChild(d);
+}
+function defaultPresets(){$('plist').innerHTML='';[50,100,200,500].forEach(addPresetRow)}
+function savePresets(){
+  const v=[...$('plist').querySelectorAll('input')].map(i=>parseInt(i.value)).filter(n=>n>0);
+  if(!v.length)return;presets=v;save();closeM('pm');render();
+}
+render();
+</script>
+</body>
+</html>
